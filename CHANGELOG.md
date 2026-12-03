@@ -3,6 +3,41 @@ All enhancements and patches to Cookiecutter Django will be documented in this f
 
 <!-- GENERATOR_PLACEHOLDER -->
 
+## 2026.12.2
+
+
+### Updated
+
+- Update django to 6.0.11 ([#7154](https://github.com/cookiecutter/cookiecutter-django/pull/7154))
+
+- Bump terser from 5.51.2 to 5.51.4 ([#7153](https://github.com/cookiecutter/cookiecutter-django/pull/7153))
+
+- Bump postcss from 8.5.33 to 8.5.34 ([#7150](https://github.com/cookiecutter/cookiecutter-django/pull/7150))
+
+- Update pyproject-fmt from v2.31.2 to v2.31.4 ([#7143](https://github.com/cookiecutter/cookiecutter-django/pull/7143))
+
+- Bump http-proxy-middleware from 4.2.0 to 4.2.2 ([#7152](https://github.com/cookiecutter/cookiecutter-django/pull/7152))
+
+- Bump autoprefixer from 10.7.0 to 10.7.1 ([#7149](https://github.com/cookiecutter/cookiecutter-django/pull/7149))
+
+- Bump the babel group across 1 directory with 2 updates ([#7148](https://github.com/cookiecutter/cookiecutter-django/pull/7148))
+
+- Bump postcss-loader from 8.2.1 to 8.2.2 ([#7135](https://github.com/cookiecutter/cookiecutter-django/pull/7135))
+
+- Bump traefik from v3.7.19 to v3.8.0 ([#7145](https://github.com/cookiecutter/cookiecutter-django/pull/7145))
+
+- Bump nginx from 1.31.9 to 1.31.10 ([#7144](https://github.com/cookiecutter/cookiecutter-django/pull/7144))
+
+- Update sentry-sdk to 3.0.2 ([#7146](https://github.com/cookiecutter/cookiecutter-django/pull/7146))
+
+- Update coverage to 7.18.0 ([#7142](https://github.com/cookiecutter/cookiecutter-django/pull/7142))
+
+- Update uvicorn to 0.55.0 ([#7141](https://github.com/cookiecutter/cookiecutter-django/pull/7141))
+
+- Update djlint to 1.54.2 ([#7138](https://github.com/cookiecutter/cookiecutter-django/pull/7138))
+
+- Update django-allauth to 65.23.0 ([#7137](https://github.com/cookiecutter/cookiecutter-django/pull/7137))
+
 ## 2026.11.24
 
 
