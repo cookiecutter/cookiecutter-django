@@ -2,8 +2,8 @@
   "name": "{{cookiecutter.project_slug}}",
   "version": "{{ cookiecutter.version }}",
   "devDependencies": {
-    "@babel/core": "^8.1.4",
-    "@babel/preset-env": "^8.1.4",
+    "@babel/core": "^8.1.5",
+    "@babel/preset-env": "^8.1.5",
     "@popperjs/core": "^2.10.2",
     "autoprefixer": "^10.7.1",
     "babel-loader": "^10.0.0",
