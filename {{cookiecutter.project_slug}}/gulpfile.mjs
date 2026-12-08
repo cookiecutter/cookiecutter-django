@@ -58,7 +58,7 @@ function styles() {
   ];
 
   const minifyCss = [
-    cssnano({ preset: 'default' }), // minify result
+    cssnano(), // minify result
   ];
 
   return src(`${paths.sass}/project.scss`)
