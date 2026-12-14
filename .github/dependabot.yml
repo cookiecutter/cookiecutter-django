@@ -38,6 +38,9 @@ updates:
       babel:
         patterns:
           - "@babel/*"
+      webpack:
+        patterns:
+          - "webpack*"
 
   # Enable version updates for Docker
   - package-ecosystem: "docker"
