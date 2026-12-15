@@ -3,6 +3,29 @@ All enhancements and patches to Cookiecutter Django will be documented in this f
 
 <!-- GENERATOR_PLACEHOLDER -->
 
+## 2026.12.14
+
+
+### Updated
+
+- Bump webpack-dev-server from 6.1.0 to 6.2.1 ([#7188](https://github.com/cookiecutter/cookiecutter-django/pull/7188))
+
+- Bump sass from 1.108.2 to 1.109.0 ([#7193](https://github.com/cookiecutter/cookiecutter-django/pull/7193))
+
+- Bump cssnano from 10.0.1 to 10.1.1 ([#7192](https://github.com/cookiecutter/cookiecutter-django/pull/7192))
+
+- Bump traefik from v3.8.0 to v3.8.1 ([#7191](https://github.com/cookiecutter/cookiecutter-django/pull/7191))
+
+- Bump amazon/aws-cli from 2.43.3 to 2.43.7 ([#7190](https://github.com/cookiecutter/cookiecutter-django/pull/7190))
+
+- Bump webpack-cli from 7.3.1 to 7.3.3 ([#7187](https://github.com/cookiecutter/cookiecutter-django/pull/7187))
+
+- Update ruff to 0.17.7 ([#7185](https://github.com/cookiecutter/cookiecutter-django/pull/7185))
+
+- Update sentry-sdk to 3.1.0 ([#7184](https://github.com/cookiecutter/cookiecutter-django/pull/7184))
+
+- Update djlint to 1.54.8 ([#7180](https://github.com/cookiecutter/cookiecutter-django/pull/7180))
+
 ## 2026.12.8
 
 
