@@ -40,7 +40,7 @@ dependencies = [
   "pytest==9.2.0",
   "pytest-cookies==0.7",
   "pytest-instafail==0.5",
-  "pytest-xdist==3.8.0",
+  "pytest-xdist==3.9.0",
   "pyyaml==6.0.4",
   "requests==2.34.2",
   "ruff==0.17.7",
