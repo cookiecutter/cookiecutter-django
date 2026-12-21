@@ -1,4 +1,4 @@
-FROM docker.io/amazon/aws-cli:2.43.7
+FROM docker.io/amazon/aws-cli:2.44.3
 
 # Clear entrypoint from the base image, otherwise it's always calling the aws CLI
 ENTRYPOINT []
