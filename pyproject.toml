@@ -43,7 +43,7 @@ dependencies = [
   "pytest-xdist==3.9.0",
   "pyyaml==6.0.4",
   "requests==2.34.2",
-  "ruff==0.17.7",
+  "ruff==0.17.8",
   "sh==2.4.0; sys_platform!='win23'",
   "tox==4.68.4",
   "tox-uv>=1.17",
