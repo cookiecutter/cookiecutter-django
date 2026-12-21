@@ -38,6 +38,11 @@ updates:
       babel:
         patterns:
           - "@babel/*"
+      sass:
+        patterns:
+          - "sass"
+          - "sass-loader"
+          - "gulp-sass"
       webpack:
         patterns:
           - "webpack*"
