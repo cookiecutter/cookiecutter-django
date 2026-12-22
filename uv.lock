@@ -230,7 +230,7 @@ requires-dist = [
     { name = "requests", specifier = "==2.34.2" },
     { name = "ruff", specifier = "==0.17.8" },
     { name = "sh", marker = "sys_platform != 'win23'", specifier = "==2.4.0" },
-    { name = "tox", specifier = "==4.70.0" },
+    { name = "tox", specifier = "==4.71.0" },
     { name = "tox-uv", specifier = ">=1.17" },
 ]
 
@@ -1162,7 +1162,7 @@ wheels = [
 
 [[package]]
 name = "tox"
-version = "4.70.0"
+version = "4.71.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cachetools" },
@@ -1176,34 +1176,34 @@ dependencies = [
     { name = "tomli-w" },
     { name = "virtualenv" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/30/df/1618ad3fbfdc3d0d63beb87318aee896be9952503777d2d0b6b833a744e4/tox-4.70.0.tar.gz", hash = "sha256:d08a8a5d0f21687d9c31ebf94ad3b95e896e5102c94d10c660139c5c5bb42cf0", size = 598064, upload-time = "2026-12-17T23:59:05.981Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b6/3a/ed1f6e5fc5a4e1d189d0a0a9992713f904e76d35cb50556a9dfe2b0e0d16/tox-4.71.0.tar.gz", hash = "sha256:85ec96088bcbbc02ba08f0c1b412fdb2d23d6e44d4fa6515c1c814d80ff5598c", size = 602387, upload-time = "2026-12-18T23:46:15.739Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/18/5d/9d4bd70bc6c01100da44cbb18486255ed21c110e427bc465c8c3bd6f47cf/tox-4.70.0-py3-none-any.whl", hash = "sha256:67daf2d03ff95a457b5226445418b8f42965f67787a825bb5d61a88de65e92d9", size = 428309, upload-time = "2026-12-17T23:59:04.54Z" },
+    { url = "https://files.pythonhosted.org/packages/42/51/a2f9e922dc4cd628b1433c343015343e822d97004f7eef7b44ab0a180706/tox-4.71.0-py3-none-any.whl", hash = "sha256:5b52bcbec5d7821e76574bdae2b979c2d2da99f88494a8f6971fd9ea7075d8fc", size = 430019, upload-time = "2026-12-18T23:46:13.772Z" },
 ]
 
 [[package]]
 name = "tox-uv"
-version = "1.40.0"
+version = "1.40.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "tox-uv-bare" },
     { name = "uv" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/5a/82/9f673ec252cd487929b24e5637c077a973ecf7a110e54f9d301646a89d6b/tox_uv-1.40.0-py3-none-any.whl", hash = "sha256:2b3d1b0592220096b9c0d2b895d85966024359cc92980a5ae5da10bc21e4e7de", size = 67923, upload-time = "2026-12-17T23:58:12.432Z" },
+    { url = "https://files.pythonhosted.org/packages/b2/e3/876139fdb1cb52f72bf06ab8591e148621e470df1a6ee77516be09fa2ef6/tox_uv-1.40.1-py3-none-any.whl", hash = "sha256:f5d644fe7b6fa226d27bcd22628bb8cee17b5dda212cc621bcc2aea9eaebaad7", size = 68056, upload-time = "2026-12-18T23:37:19.373Z" },
 ]
 
 [[package]]
 name = "tox-uv-bare"
-version = "1.40.0"
+version = "1.40.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "packaging" },
     { name = "tox" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/4a/53/56b0f7561f7cdd4c6f558f292da7b6e603363c90be2f491f3bfb481fb1ba/tox_uv_bare-1.40.0.tar.gz", hash = "sha256:83a0c119dd237a14eea514d827d54489343007dfcf5641c21cbe6eaca6925ed8", size = 49318, upload-time = "2026-12-17T23:58:15.082Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/70/93/0ca34dd98d0cbb72e70574dc78b52129321096e98af8bdd0c33096eb58b6/tox_uv_bare-1.40.1.tar.gz", hash = "sha256:48310bb3f9cf33570a4c88b8c492c006ffd9740a428ab916677e2c7c92d16e6e", size = 49945, upload-time = "2026-12-18T23:37:21.999Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ae/f2/1a7212281fa373aaebf5608821ec7c09b9a1762d7412b115a8a85184f920/tox_uv_bare-1.40.0-py3-none-any.whl", hash = "sha256:6e31543dc9d0f0a5aa501b98a56fb1b6fcff508253eef9ddcabc8b7333fb1b20", size = 87276, upload-time = "2026-12-17T23:58:13.706Z" },
+    { url = "https://files.pythonhosted.org/packages/0c/d1/f0ab2e9095b7758980c32b1c7be3bd0f2560d6cfb5a025c4382aaf5450ed/tox_uv_bare-1.40.1-py3-none-any.whl", hash = "sha256:15cab89ed6f42260a338979bb9d4f939d8e1caf08c211bc63e86b7d3f1051975", size = 87460, upload-time = "2026-12-18T23:37:20.734Z" },
 ]
 
 [[package]]
