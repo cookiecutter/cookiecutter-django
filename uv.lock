@@ -181,7 +181,7 @@ wheels = [
 
 [[package]]
 name = "cookiecutter-django"
-version = "2026.12.14"
+version = "2026.12.21"
 source = { virtual = "." }
 dependencies = [
     { name = "binaryornot" },

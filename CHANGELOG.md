@@ -3,6 +3,39 @@ All enhancements and patches to Cookiecutter Django will be documented in this f
 
 <!-- GENERATOR_PLACEHOLDER -->
 
+## 2026.12.21
+
+
+### Updated
+
+- Bump cssnano from 10.1.1 to 10.2.0 ([#7222](https://github.com/cookiecutter/cookiecutter-django/pull/7222))
+
+- Bump @babel/core from 8.1.7 to 8.1.8 ([#7220](https://github.com/cookiecutter/cookiecutter-django/pull/7220))
+
+- Update pyproject-fmt from v2.31.4 to v2.31.6 ([#7202](https://github.com/cookiecutter/cookiecutter-django/pull/7202))
+
+- Bump the webpack group with 2 updates ([#7218](https://github.com/cookiecutter/cookiecutter-django/pull/7218))
+
+- Bump traefik from v3.8.1 to v3.8.2 ([#7214](https://github.com/cookiecutter/cookiecutter-django/pull/7214))
+
+- Bump amazon/aws-cli from 2.43.7 to 2.44.3 ([#7213](https://github.com/cookiecutter/cookiecutter-django/pull/7213))
+
+- Update ruff to 0.17.8 ([#7208](https://github.com/cookiecutter/cookiecutter-django/pull/7208))
+
+- Update django-allauth to 65.23.2 ([#7207](https://github.com/cookiecutter/cookiecutter-django/pull/7207))
+
+- Bump nginx from 1.31.10 to 1.31.11 ([#7206](https://github.com/cookiecutter/cookiecutter-django/pull/7206))
+
+- Update uvicorn to 0.58.0 ([#7204](https://github.com/cookiecutter/cookiecutter-django/pull/7204))
+
+- Update djlint to 1.54.9 ([#7201](https://github.com/cookiecutter/cookiecutter-django/pull/7201))
+
+- Bump postcss from 8.5.34 to 8.5.35 ([#7200](https://github.com/cookiecutter/cookiecutter-django/pull/7200))
+
+- Bump @babel/core from 8.1.5 to 8.1.7 ([#7198](https://github.com/cookiecutter/cookiecutter-django/pull/7198))
+
+- Update redis to 8.2.1 ([#7196](https://github.com/cookiecutter/cookiecutter-django/pull/7196))
+
 ## 2026.12.14
 
 
