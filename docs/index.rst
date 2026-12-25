@@ -34,6 +34,16 @@ Powered by Cookiecutter_, Cookiecutter Django is a project template for jumpstar
    :maxdepth: 2
    :caption: Guides
 
+   4-guides/project-stack
+   4-guides/security
+   4-guides/custom-user-and-allauth
+   4-guides/celery
+   4-guides/email
+   4-guides/frontend-pipeline
+   4-guides/whitenoise
+   4-guides/sentry
+   4-guides/rest-api
+   4-guides/pre-commit
    4-guides/docker-postgres-backups
    4-guides/linters
    4-guides/testing
