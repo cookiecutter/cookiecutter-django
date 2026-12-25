@@ -3,6 +3,25 @@ All enhancements and patches to Cookiecutter Django will be documented in this f
 
 <!-- GENERATOR_PLACEHOLDER -->
 
+## 2026.12.24
+
+
+### Updated
+
+- Update djlint to 1.54.13 ([#7234](https://github.com/cookiecutter/cookiecutter-django/pull/7234))
+
+- Bump traefik from v3.8.2 to v3.8.3 ([#7233](https://github.com/cookiecutter/cookiecutter-django/pull/7233))
+
+- Update psycopg to 3.3.11 ([#7231](https://github.com/cookiecutter/cookiecutter-django/pull/7231))
+
+- Update django-allauth to 65.23.3 ([#7228](https://github.com/cookiecutter/cookiecutter-django/pull/7228))
+
+- Bump webpack from 5.114.0 to 5.114.1 ([#7227](https://github.com/cookiecutter/cookiecutter-django/pull/7227))
+
+- Bump @babel/core from 8.1.8 to 8.1.9 ([#7226](https://github.com/cookiecutter/cookiecutter-django/pull/7226))
+
+- Bump amazon/aws-cli from 2.44.3 to 2.44.5 ([#7224](https://github.com/cookiecutter/cookiecutter-django/pull/7224))
+
 ## 2026.12.21
 
 
