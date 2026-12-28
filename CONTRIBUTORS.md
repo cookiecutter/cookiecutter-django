@@ -1413,6 +1413,13 @@ Listed in alphabetical order.
     <td></td>
   </tr>
   <tr>
+    <td>jssrom</td>
+    <td>
+      <a href="https://github.com/jssrom">jssrom</a>
+    </td>
+    <td></td>
+  </tr>
+  <tr>
     <td>jugglinmike</td>
     <td>
       <a href="https://github.com/jugglinmike">jugglinmike</a>
