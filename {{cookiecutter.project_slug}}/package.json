@@ -27,9 +27,9 @@
     "postcss-preset-env": "^11.6.3",
     "sass": "^1.109.0",
     "sass-loader": "^17.1.1",
-    "webpack": "^5.114.1",
+    "webpack": "^5.114.3",
     "webpack-bundle-tracker": "^3.0.1",
-    "webpack-cli": "^7.3.3",
+    "webpack-cli": "^7.3.4",
     "webpack-dev-server": "^6.4.1",
     "webpack-merge": "^6.0.1"
   },
