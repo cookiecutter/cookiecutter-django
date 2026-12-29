@@ -3,6 +3,27 @@ All enhancements and patches to Cookiecutter Django will be documented in this f
 
 <!-- GENERATOR_PLACEHOLDER -->
 
+## 2026.12.28
+
+
+### Changed
+
+- Add Arabic (ar) translation ([#7247](https://github.com/cookiecutter/cookiecutter-django/pull/7247))
+
+### Updated
+
+- Update mypy to 2.5.0 ([#7252](https://github.com/cookiecutter/cookiecutter-django/pull/7252))
+
+- Bump the webpack group across 1 directory with 2 updates ([#7251](https://github.com/cookiecutter/cookiecutter-django/pull/7251))
+
+- Update django-allauth to 65.23.4 ([#7248](https://github.com/cookiecutter/cookiecutter-django/pull/7248))
+
+- Update coverage to 7.18.1 ([#7245](https://github.com/cookiecutter/cookiecutter-django/pull/7245))
+
+- Update python-slugify to 10.0.1 ([#7243](https://github.com/cookiecutter/cookiecutter-django/pull/7243))
+
+- Update django-stubs to 6.1.4 ([#7239](https://github.com/cookiecutter/cookiecutter-django/pull/7239))
+
 ## 2026.12.24
 
 
