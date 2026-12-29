@@ -276,7 +276,7 @@ The stack comes with a dedicated node service to build the static assets, watch 
 
 
 Using Just for Docker Commands
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 We have included a ``justfile`` to simplify the use of frequent Docker commands for local development.
 
