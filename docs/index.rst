@@ -37,7 +37,7 @@ Powered by Cookiecutter_, Cookiecutter Django is a project template for jumpstar
    4-guides/project-stack
    4-guides/security
    4-guides/custom-user-and-allauth
-   4-guides/celery
+   4-guides/background-tasks
    4-guides/email
    4-guides/frontend-pipeline
    4-guides/whitenoise

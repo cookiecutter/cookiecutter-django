@@ -5,64 +5,41 @@ Serving Static Files with WhiteNoise
 
 .. index:: WhiteNoise, static files
 
-What users should know
-----------------------
+Overview
+--------
 
-By default, static files in production are served from your cloud
-provider's object storage (or by nginx when neither applies). WhiteNoise
-is the alternative: Django itself serves the files collected into
-``STATIC_ROOT``, compressed with a manifest for cache-busting. That makes
-a project deployable to a platform with no separate static-file service
-and no bucket, at the cost of the app process serving every asset.
+By default, production static files are served from cloud object storage (or nginx when no cloud provider is configured). Enabling WhiteNoise lets Django serve the files collected into ``STATIC_ROOT`` directly, compressed and hashed for cache busting, without needing a separate static-file host or bucket.
 
 Default configuration
 ---------------------
 
 When ``use_whitenoise`` is ``y``:
 
-- ``whitenoise.middleware.WhiteNoiseMiddleware`` is added to
-  ``MIDDLEWARE`` right after Django's security middleware.
-- In production, the ``staticfiles`` entry of ``STORAGES`` uses
-  ``whitenoise.storage.CompressedManifestStaticFilesStorage``. User
-  uploads (``default`` storage) are unaffected: they still go to the
-  cloud bucket if a ``cloud_provider`` is set, or to the filesystem
-  otherwise.
-- ``STATIC_URL`` stays ``/static/`` instead of pointing at the bucket,
-  and the collectfasta fast-path for bucket uploads is not installed.
-- In local development, ``whitenoise.runserver_nostatic`` is prepended
-  to ``INSTALLED_APPS`` so ``runserver`` keeps serving fresh files
-  itself instead of through WhiteNoise.
+- ``whitenoise.middleware.WhiteNoiseMiddleware`` is inserted in ``MIDDLEWARE`` right after ``SecurityMiddleware``.
+- In production, ``STORAGES["staticfiles"]`` uses ``whitenoise.storage.CompressedManifestStaticFilesStorage``. Media uploads (``STORAGES["default"]``) still go to your ``cloud_provider`` bucket or the local filesystem.
+- ``STATIC_URL`` remains ``/static/`` and ``collectfasta`` is not installed.
+- In local development, ``whitenoise.runserver_nostatic`` is prepended to ``INSTALLED_APPS`` so ``runserver`` serves fresh files directly.
 
-Run ``manage.py collectstatic`` as part of deployment, exactly as with
-any other static setup; WhiteNoise serves what that command collected.
+Run ``manage.py collectstatic`` during deployment so WhiteNoise has the collected static files to serve.
 
-Generation options that affect this feature
--------------------------------------------
+Generation options
+------------------
 
 ``use_whitenoise``
-    The master switch described above.
+    Main switch enabling or disabling WhiteNoise static-file serving.
 
 ``cloud_provider``
-    With WhiteNoise on, the provider only stores media uploads; static
-    files no longer go to the bucket. With it off, static files follow
-    the provider (AWS, GCP or Azure) instead. See :ref:`cloud-storage`.
+    When WhiteNoise is enabled, the cloud provider stores media uploads only and static files are served by Django. When disabled, static files are served from AWS, GCP, or Azure. See :ref:`cloud-storage`.
 
 ``frontend_pipeline``
-    Independent build step, but with Django Compressor WhiteNoise
-    requires offline compression (``COMPRESS_OFFLINE = True``) in
-    production, which the generated settings already handle. See
-    :ref:`frontend-pipeline`.
+    When combined with Django Compressor, WhiteNoise requires offline compression (``COMPRESS_OFFLINE = True``) in production, which the generated settings configure automatically. See :ref:`frontend-pipeline`.
 
 ``use_docker``
-    With neither a cloud provider nor WhiteNoise, production media is
-    served by the nginx service; WhiteNoise changes only static files,
-    so check the deployment guide for the media story on your platform.
+    When neither a cloud provider nor WhiteNoise is selected, the production nginx service serves media files; WhiteNoise only changes static-file serving.
 
 See also
 --------
 
-- :ref:`cloud-storage` for the bucket-based alternative and the bucket
-  policy your ``static/`` prefix needs.
-- :ref:`settings` for the storage-related environment variables.
-- The `WhiteNoise documentation <https://whitenoise.readthedocs.io>`_
-  for cache and compression options beyond the generated defaults.
+- :ref:`cloud-storage` for bucket-based static serving and bucket policies.
+- :ref:`settings` for storage environment variables.
+- The `WhiteNoise documentation <https://whitenoise.readthedocs.io>`_ for caching and compression options.

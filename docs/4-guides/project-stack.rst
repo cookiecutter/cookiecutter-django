@@ -5,100 +5,66 @@ Project Stack and Split Settings
 
 .. index:: Django, Python, PostgreSQL, uv, split settings
 
-What users should know
-----------------------
+Overview
+--------
 
-A generated project targets Django 6.0 on Python 3.14, uses PostgreSQL as
-its only supported database, and manages dependencies with uv. These are
-starting points, not immutable choices: the generated ``pyproject.toml``
-and ``uv.lock`` pin the resolved versions, so upgrades are a normal
-``uv`` operation once the project is yours.
+A generated project targets Django 6.0 on Python 3.14, uses PostgreSQL as its database, and manages dependencies with uv. Resolved versions are pinned in the generated ``pyproject.toml`` and ``uv.lock``, and can be updated with standard ``uv`` commands.
 
-Settings are split across four files under ``config/settings/``:
+Settings are split across four modules under ``config/settings/``:
 
 ``base.py``
-    Shared defaults for every environment: installed apps, middleware,
-    database, templates, authentication and allauth configuration.
+    Shared defaults for all environments: installed apps, middleware, database, templates, authentication, and django-allauth settings.
 
 ``local.py``
-    Development only. Sets ``DEBUG = True``, allows localhost hosts, uses
-    an in-memory cache, adds django-debug-toolbar and django-extensions,
-    and routes email to the console or to a local mail catcher. See
-    :ref:`email` and :ref:`security`.
+    Local development settings. Sets ``DEBUG = True``, allows localhost hosts, configures an in-memory cache, adds ``django-debug-toolbar`` and ``django-extensions``, and sends email to the console or a local mail catcher. See :ref:`email` and :ref:`security`.
 
 ``test.py``
-    Used by pytest (``--ds=config.settings.test``). Swaps in a fast
-    password hasher and the in-memory email backend, and enables template
-    debugging. Nothing in here is suitable for production.
+    Used by pytest (``--ds=config.settings.test``). Uses a fast password hasher and the in-memory email backend, and enables template debugging. Do not use this module in production.
 
 ``production.py``
-    Deployment only. Requires secrets from the environment, turns on the
-    security settings described in :ref:`security`, uses Redis for
-    caching, and wires up cloud storage, the mail service backend and
-    optional Sentry. See :ref:`settings` for the full environment
-    variable table.
+    Deployment settings. Reads required secrets from the environment, enables the HTTPS and cookie protections described in :ref:`security`, configures Redis caching, and wires up cloud storage, the mail provider backend, and optional Sentry. See :ref:`settings` for the full environment variable list.
 
-Which file is active is controlled by ``DJANGO_SETTINGS_MODULE`` (for
-example ``config.settings.production``), not by editing imports.
+Select the active module with ``DJANGO_SETTINGS_MODULE`` (for example, ``config.settings.production``).
 
 Default configuration
 ---------------------
 
 Python
-    ``requires-python = "==3.14.*"`` in the generated ``pyproject.toml``,
-    with a matching ``.python-version`` file.
+    ``requires-python = "==3.14.*"`` in the generated ``pyproject.toml``, paired with ``.python-version``.
 
 Django
-    Declared in ``[project].dependencies`` and resolved to the version
-    pinned in ``uv.lock``. The generated project's pre-commit hook runs
-    ``django-upgrade`` with ``--target-version 6.0``.
+    Listed in ``[project].dependencies`` and locked in ``uv.lock``. The pre-commit configuration runs ``django-upgrade`` with ``--target-version 6.0``.
 
 PostgreSQL
-    ``config/settings/base.py`` reads ``DATABASE_URL`` when it is set,
-    and otherwise builds the connection from ``POSTGRES_DB``,
-    ``POSTGRES_USER``, ``POSTGRES_PASSWORD``, ``POSTGRES_HOST`` and
-    ``POSTGRES_PORT``. ``ATOMIC_REQUESTS`` is enabled for every request.
-    With Docker the database runs in the ``postgres`` service; without
-    Docker you provide the server yourself.
+    ``config/settings/base.py`` reads ``DATABASE_URL`` when set, and otherwise builds the connection from ``POSTGRES_DB``, ``POSTGRES_USER``, ``POSTGRES_PASSWORD``, ``POSTGRES_HOST``, and ``POSTGRES_PORT``. ``ATOMIC_REQUESTS`` is enabled for all requests. Docker setups provide a ``postgres`` service; bare-metal setups expect a local PostgreSQL server.
 
 Dependencies
-    Declared with uv in ``pyproject.toml`` (runtime dependencies plus a
-    ``dev`` dependency group) and locked in ``uv.lock``. Install them
-    with ``uv sync`` locally or let the Docker image build do it.
+    Declared in ``pyproject.toml`` (runtime dependencies plus a ``dev`` group) and locked in ``uv.lock``. Run ``uv sync`` locally or let the Docker build install them.
 
-Generation options that affect this feature
--------------------------------------------
+Generation options
+------------------
 
 ``postgresql_version``
-    Selects PostgreSQL 14, 15, 16, 17 or 18. It sets the Docker image
-    tag in ``compose/production/postgres/Dockerfile`` and the service
-    image in the generated GitHub Actions workflow. It has no effect on
-    a database you run yourself outside Docker.
+    Selects PostgreSQL 14, 15, 16, 17, or 18. Sets the image tag in ``compose/production/postgres/Dockerfile`` and the CI service image. Does not affect an external database you manage yourself.
 
 ``use_docker``
-    Decides whether PostgreSQL (and everything else) runs in containers
-    or on your host.
+    Controls whether PostgreSQL and supporting services run in Docker Compose containers or on the host.
 
 ``windows``
-    Changes the default ``POSTGRES_HOST`` to ``localhost`` for bare-metal
-    development on Windows, and adjusts a couple of development settings.
+    Defaults ``POSTGRES_HOST`` to ``localhost`` for bare-metal Windows development and adjusts Windows-specific development settings.
 
 ``timezone``
-    Sets ``TIME_ZONE`` in ``base.py``. It also becomes the Celery
-    timezone when Celery is enabled; see :ref:`celery`.
+    Sets ``TIME_ZONE`` in ``base.py`` and ``CELERY_TIMEZONE`` when Celery is enabled. See :ref:`background-tasks`.
 
 ``debug``
-    Template-development flag for Cookiecutter Django itself. It does
-    not change the generated project's ``DEBUG`` setting.
+    Template-development flag for Cookiecutter Django itself; it does not change ``DEBUG`` in the generated project.
 
 ``keep_local_envs_in_vcs``
-    Controls whether the generated ``.envs/.local/`` files are kept in
-    version control, which matters for Docker projects shared by a team.
+    Controls whether ``.envs/.local/`` is tracked in version control.
 
 See also
 --------
 
 - :ref:`Project Generation Options <template-options>` for every prompt.
-- :ref:`settings` for each environment variable and its defaults.
-- :ref:`Security <security>` for the production hardening in
-  ``production.py``.
+- :ref:`settings` for environment variables and defaults.
+- :ref:`Security <security>` for production defaults in ``production.py``.

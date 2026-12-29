@@ -5,71 +5,45 @@ Code Quality Hooks with pre-commit
 
 .. index:: pre-commit, code quality, hooks
 
-What users should know
-----------------------
+Overview
+--------
 
-Every generated project includes a ``.pre-commit-config.yaml`` so common
-problems are caught before code review instead of during it. The hooks
-cover formatting and linting (Ruff for Python, djLint for templates,
-Prettier for other file types), ``django-upgrade`` for staying current
-with the Django version, and basic hygiene checks from pre-commit-hooks
-such as trailing whitespace, merge conflicts and private keys.
+Every generated project includes a ``.pre-commit-config.yaml`` configured with Ruff (Python linting and formatting), djLint (Django templates), Prettier (other web and config files), ``django-upgrade``, and standard checks from ``pre-commit-hooks`` (trailing whitespace, merge-conflict markers, and private keys).
 
-Hooks run on commit once installed, but they are also just commands:
-anything a hook does can be run by hand with ``pre-commit run``.
+Once installed, hooks run automatically on ``git commit``, and can also be invoked manually with ``pre-commit run``.
 
 Default configuration
 ---------------------
 
-The generated ``.pre-commit-config.yaml`` runs hooks on every commit,
-skips ``docs/``, migrations and ``devcontainer.json``, and requires
-pre-commit 3.2.0 or newer with Python 3.14.
+The generated ``.pre-commit-config.yaml`` skips ``docs/``, migrations, and ``devcontainer.json``, and targets pre-commit 3.2.0 or newer on Python 3.14.
 
-After generating a project and initialising git, install the hooks once
-per clone::
+After generating a project and initializing git, install the hooks once per clone::
 
     uv run pre-commit install
 
-Then run all hooks against the whole project at any time with::
+To run all hooks across the entire repository::
 
     uv run pre-commit run --all-files
 
-The configuration also enables pre-commit's own CI autoupdate (weekly),
-which keeps hook versions current through pull requests. Linting rules
-and style configuration live in ``pyproject.toml`` (``[tool.ruff]`` and
-``[tool.djlint]``), not in the pre-commit file: edit them there. Ruff
-configuration details are covered in :doc:`Linters </4-guides/linters>`.
+The config enables weekly ``pre-commit.ci`` autoupdates. Linting and formatting rules live in ``pyproject.toml`` (``[tool.ruff]`` and ``[tool.djlint]``); edit those sections to customize checks. See :doc:`Linters </4-guides/linters>` for Ruff details.
 
-Generation options that affect this feature
--------------------------------------------
+Generation options
+------------------
 
-None of the generation prompts remove the pre-commit configuration. A
-few options change which tools the project receives and therefore what
-the hooks can check:
+All generated projects include ``.pre-commit-config.yaml``. Related options:
 
 ``windows``
-    The generated hooks assume Windows-compatible invocation; no option
-    disables them.
+    Keeps hooks compatible with Windows environments; no option disables pre-commit.
 
 ``editor``
-    PyCharm and VS Code projects get matching editor configuration, but
-    pre-commit itself is editor-independent and runs from the terminal.
+    Adds PyCharm or VS Code config files alongside pre-commit; hooks run from the terminal regardless of editor.
 
 ``use_docker``
-    Hooks run on the host, not inside containers. The Docker guides
-    mention installing pre-commit locally for this reason.
-
-If your team keeps local environments in version control
-(``keep_local_envs_in_vcs``), generated ``.envs`` files are inputs to the
-project rather than secrets to exclude, which is separate from what the
-hooks check.
+    Hooks run on the host rather than inside containers. Install pre-commit locally even when developing with Docker.
 
 See also
 --------
 
-- :doc:`Linters </4-guides/linters>` for what Ruff and djLint check and how to run them
-  directly.
-- :doc:`/2-local-development/developing-locally` for the setup order
-  (``uv sync``, ``git init``, then ``pre-commit install``).
-- The `pre-commit documentation <https://pre-commit.com>`_ for writing
-  project-specific hooks.
+- :doc:`Linters </4-guides/linters>` for running Ruff and djLint directly.
+- :doc:`/2-local-development/developing-locally` for the initial setup order (``uv sync``, ``git init``, then ``pre-commit install``).
+- The `pre-commit documentation <https://pre-commit.com>`_ for adding custom hooks.

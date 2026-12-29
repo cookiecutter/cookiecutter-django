@@ -5,87 +5,55 @@ Security Defaults
 
 .. index:: security, HTTPS, HSTS, SSL, passwords
 
-What users should know
-----------------------
+Overview
+--------
 
-The template is secure by default in production, and deliberately relaxed
-in local development. Almost all of that behaviour lives in the generated
-``config/settings/production.py``: the hardening is already written, and
-your job is mainly to supply the environment variables it requires and to
-serve the site over HTTPS.
+Production settings in ``config/settings/production.py`` enable HTTPS, HSTS, and secure cookies by default, while ``config/settings/local.py`` relaxes them for local development. In production, supply the required environment variables and terminate HTTPS in front of Django.
 
 Default configuration
 ---------------------
 
 In ``production.py``:
 
-- ``DJANGO_SECRET_KEY`` and ``DJANGO_ADMIN_URL`` are read with no default,
-  so the project refuses to start until you set them. Generate a long
-  random secret, and consider a hard-to-guess admin path. The
-  :ref:`settings` page lists every required variable.
+- ``DJANGO_SECRET_KEY`` and ``DJANGO_ADMIN_URL`` have no defaults, so startup fails if either is unset. Use a long random secret and a non-obvious admin URL path. See :ref:`settings` for every required variable.
 - ``DJANGO_ALLOWED_HOSTS`` defaults to your ``domain_name``.
-- HTTPS is assumed to be terminated in front of Django (by Traefik, nginx,
-  a cloud load balancer or the platform itself), signalled through
-  ``SECURE_PROXY_SSL_HEADER``. On that basis,
-  ``SECURE_SSL_REDIRECT`` defaults to ``True``.
-- Session and CSRF cookies are ``Secure`` and use the ``__Secure-``
-  name prefix.
-- HSTS is on: ``SECURE_HSTS_INCLUDE_SUBDOMAINS`` and
-  ``SECURE_HSTS_PRELOAD`` default to ``True``. ``SECURE_HSTS_SECONDS``
-  is shipped as 60 seconds with a comment in the template telling you to
-  raise it (to 518400) only once the short value is proven to work.
-  Treat that as a rollout step, not a detail to skip.
+- ``SECURE_PROXY_SSL_HEADER`` assumes HTTPS is terminated in front of Django (by Traefik, nginx, a load balancer, or the hosting platform), and ``SECURE_SSL_REDIRECT`` defaults to ``True``.
+- Session and CSRF cookies are marked ``Secure`` and use the ``__Secure-`` name prefix.
+- ``SECURE_HSTS_INCLUDE_SUBDOMAINS`` and ``SECURE_HSTS_PRELOAD`` default to ``True``. ``SECURE_HSTS_SECONDS`` starts at 60 seconds with a comment reminding you to raise it (for example to ``518400``) once you confirm HTTPS works as expected.
 - ``SECURE_CONTENT_TYPE_NOSNIFF`` defaults to ``True``.
 
-In ``base.py`` (every environment):
+In ``base.py`` (all environments):
 
-- ``SESSION_COOKIE_HTTPONLY`` and ``CSRF_COOKIE_HTTPONLY`` are ``True``
-  and ``X_FRAME_OPTIONS`` is ``DENY``.
-- Passwords are hashed with Argon2 first, falling back to the PBKDF2
-  variants and BCrypt, and the standard Django password validators
-  (similarity, minimum length, common, numeric) are enabled. The fast
-  MD5 hasher in ``test.py`` is a test-only trade-off and must never reach
-  production settings.
+- ``SESSION_COOKIE_HTTPONLY`` and ``CSRF_COOKIE_HTTPONLY`` are ``True``, and ``X_FRAME_OPTIONS`` is ``DENY``.
+- ``PASSWORD_HASHERS`` puts Argon2 first, with PBKDF2 and BCrypt fallbacks, and Django's standard password validators (similarity, minimum length, common passwords, numeric-only) are enabled. ``test.py`` swaps in MD5 for test speed only.
 
-In ``local.py`` ``DEBUG`` is ``True`` and hosts are restricted to
-localhost addresses, but Django's debug pages and toolbar are development
-tools: never deploy ``config.settings.local``.
+In ``local.py``, ``DEBUG`` is ``True`` and ``ALLOWED_HOSTS`` is restricted to localhost. Never deploy with ``config.settings.local``.
 
-Generation options that affect this feature
--------------------------------------------
+Generation options
+------------------
 
 ``domain_name``
-    Becomes the production ``ALLOWED_HOSTS`` default and the fallback
-    sender domain for email.
+    Sets the default production ``ALLOWED_HOSTS`` entry and the default email sender domain.
 
 ``use_sentry``
-    Sends errors to Sentry with user info and HTTP bodies excluded by
-    default; see :ref:`sentry`.
+    Sends errors to Sentry with user details and HTTP request bodies excluded by default. See :ref:`sentry`.
 
 ``cloud_provider`` and ``use_whitenoise``
-    Change where static files are served from, which affects cache and
-    access settings but not the HTTPS/HSTS defaults. See
-    :ref:`cloud-storage` and :ref:`whitenoise`.
+    Control where static files are served from without changing the HTTPS or HSTS settings. See :ref:`cloud-storage` and :ref:`whitenoise`.
 
 ``username_type``
-    Chooses username- or email-based accounts. It does not loosen the
-    password validators either way. See
-    :ref:`Custom User and django-allauth <custom-user-allauth>`.
+    Chooses username- or email-based login; password validators stay the same either way. See :ref:`Custom User and django-allauth <custom-user-allauth>`.
 
-Things to check before going live
----------------------------------
+Pre-launch checklist
+--------------------
 
-#. The site is reachable over HTTPS and HTTP redirects to it.
-#. ``DJANGO_SECRET_KEY``, ``DJANGO_ADMIN_URL`` and the database and mail
-   credentials are set in the environment, never committed.
-#. You have a plan for raising ``SECURE_HSTS_SECONDS`` after launch.
-#. ``python manage.py check --deploy`` passes; the deployment guides run
-   it for you.
+#. Verify the site is reachable over HTTPS and HTTP redirects to HTTPS.
+#. Set ``DJANGO_SECRET_KEY``, ``DJANGO_ADMIN_URL``, and database and email credentials via environment variables rather than committing them.
+#. Raise ``SECURE_HSTS_SECONDS`` after verifying HTTPS in production.
+#. Confirm ``python manage.py check --deploy`` passes.
 
 See also
 --------
 
-- :ref:`settings` for the environment variable to setting mapping.
-- :doc:`Troubleshooting </5-help/troubleshooting>` if sign-up fails because the
-  mail backend is not configured (mandatory verification needs working
-  email; see :ref:`email`).
+- :ref:`settings` for the environment variable mapping.
+- :doc:`Troubleshooting </5-help/troubleshooting>` if sign-up fails due to an unconfigured mail backend (see :ref:`email`).

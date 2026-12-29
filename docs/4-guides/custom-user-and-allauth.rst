@@ -5,90 +5,53 @@ Custom User and django-allauth
 
 .. index:: user model, allauth, authentication, registration
 
-What users should know
-----------------------
+Overview
+--------
 
-Every generated project ships with a custom user model and a complete
-registration, login and account-management flow from django-allauth,
-including email verification and optional social login. Start from this
-model rather than swapping ``AUTH_USER_MODEL`` later: changing the user
-model after the first migration is one of the most painful operations in
-Django, and the template does that decision for you up front.
+Every generated project includes a custom user model and registration, login, email verification, and optional social login powered by ``django-allauth``. Because changing ``AUTH_USER_MODEL`` after initial migrations is difficult in Django, the template sets up ``users.User`` from the start.
 
 Default configuration
 ---------------------
 
-The user model lives in ``<project_slug>/users/models.py``. It extends
-``AbstractUser``, removes ``first_name`` and adds a single free-form
-``name`` field, so nothing assumes a particular name format.
+The user model in ``<project_slug>/users/models.py`` subclasses ``AbstractUser``, removes ``first_name`` and ``last_name``, and adds a single ``name`` field.
 
-Depending on the ``username_type`` prompt (see below) it is either a
-username model or an email-only model. In the email variant ``username``
-is removed, ``email`` is unique, ``USERNAME_FIELD`` is ``"email"``, and a
-custom ``UserManager`` in ``users/managers.py`` creates users by email.
-The detail URL follows the choice: ``users/<username>/`` for usernames,
-``users/<pk>/`` for email.
+Depending on ``username_type``, the model uses either usernames or email addresses for login. In the ``email`` variant, ``username`` is removed, ``email`` is unique, ``USERNAME_FIELD`` is ``"email"``, and ``UserManager`` in ``users/managers.py`` creates users by email. The user detail URL is ``users/<username>/`` for username accounts and ``users/<pk>/`` for email accounts.
 
 In ``config/settings/base.py``:
 
-- ``AUTH_USER_MODEL = "users.User"``, with Django's own backend and
-  allauth's authentication backend both enabled.
-- ``ACCOUNT_LOGIN_METHODS`` is the set containing your ``username_type``.
-- ``ACCOUNT_EMAIL_VERIFICATION`` is ``"mandatory"``: new users must
-  verify their email before they can log in. That makes a working mail
-  configuration a hard requirement, not a nice-to-have; see :ref:`email`.
-- ``ACCOUNT_ALLOW_REGISTRATION`` reads the
-  ``DJANGO_ACCOUNT_ALLOW_REGISTRATION`` environment variable (default
-  ``True``), so you can close sign-ups through the environment without
-  disabling login or account management.
-- ``LOGIN_REDIRECT_URL`` is ``users:redirect`` and ``LOGIN_URL`` is
-  ``account_login``.
-- ``DJANGO_ADMIN_FORCE_ALLAUTH`` (default ``False``) can force the admin
-  login through the allauth workflow.
+- ``AUTH_USER_MODEL = "users.User"``, with both Django's ``ModelBackend`` and allauth's authentication backend enabled.
+- ``ACCOUNT_LOGIN_METHODS`` matches your ``username_type`` choice.
+- ``ACCOUNT_EMAIL_VERIFICATION`` is ``"mandatory"``, so users must verify their email before logging in. A working email backend is required for registration to succeed; see :ref:`email`.
+- ``ACCOUNT_ALLOW_REGISTRATION`` reads ``DJANGO_ACCOUNT_ALLOW_REGISTRATION`` (default ``True``), letting you disable new sign-ups via environment variable while keeping login and account management working.
+- ``LOGIN_REDIRECT_URL`` is ``users:redirect`` and ``LOGIN_URL`` is ``account_login``.
+- ``DJANGO_ADMIN_FORCE_ALLAUTH`` (default ``False``) can route Django admin logins through allauth.
 
-URL routing is in the generated ``config/urls.py``: ``accounts/`` includes
-allauth's URLs, and ``users/`` includes ``users/urls.py`` with the
-``redirect``, ``update`` and ``detail`` views. The shipped tests for the
-``users`` app (models, forms, views, URLs, admin, tasks and API) are part
-of the starting test coverage described in :ref:`testing`.
+In ``config/urls.py``, ``accounts/`` includes allauth's URLs and ``users/`` includes ``users/urls.py`` (``redirect``, ``update``, and ``detail`` views). Starter tests for the ``users`` app are included; see :ref:`testing`.
 
-Where to customise
+Where to customize
 ------------------
 
-- ``users/adapters.py``: ``AccountAdapter`` and ``SocialAccountAdapter``
-  currently only gate registration on ``ACCOUNT_ALLOW_REGISTRATION``;
-  override methods here for redirects or extra behaviour.
-- ``users/forms.py``: ``UserSignupForm`` and ``UserSocialSignupForm`` are
-  the signup forms wired in settings; add fields here when you add them
-  to the model.
-- ``users/models.py``: add your profile fields on ``User`` from day one,
-  then run migrations.
+- ``users/adapters.py``: ``AccountAdapter`` and ``SocialAccountAdapter`` enforce ``ACCOUNT_ALLOW_REGISTRATION``. Override methods here for custom redirects or signup logic.
+- ``users/forms.py``: ``UserSignupForm`` and ``UserSocialSignupForm`` are wired in settings; add fields here when extending the signup flow.
+- ``users/models.py``: add profile fields to ``User`` and generate migrations.
 
-Generation options that affect this feature
--------------------------------------------
+Generation options
+------------------
 
 ``username_type``
-    ``username`` (default) keeps the username field and requires email
-    plus username at signup. ``email`` removes the username everywhere:
-    signup asks only for email and password, login uses the email
-    address, and detail URLs use the primary key.
+    ``username`` (default) keeps the username field and requires both email and username on signup. ``email`` removes usernames, logs in by email, and uses primary keys in user detail URLs.
 
 ``mail_service`` and ``mail_catcher``
-    Do not change the user model, but they decide whether verification
-    email is delivered by a provider in production or captured locally
-    in development. See :ref:`email`.
+    Control how verification email is delivered in production or captured in local development. See :ref:`email`.
 
 ``domain_name``
-    Written into the initial ``sites.Site`` migration, so password-reset
-    and verification links use your domain instead of ``example.com``.
+    Populates the initial ``sites.Site`` migration so password-reset and verification links use your domain instead of ``example.com``.
 
 ``rest_api``
-    Adds token/session API endpoints for the same user model under
-    ``/api/users/``; see :ref:`rest-api`.
+    Adds user API endpoints under ``/api/users/``. See :ref:`rest-api`.
 
 See also
 --------
 
-- :ref:`settings` for the allauth-related environment variables.
-- The django-allauth documentation linked from that page for adapter and
-  form hooks beyond what the template uses.
+- :ref:`settings` for allauth environment variables.
+- The `django-allauth documentation <https://docs.allauth.org>`_ for adapter and form hooks.
