@@ -103,6 +103,16 @@ As with any shell command that we wish to run in our container, this is done usi
 Here, ``django`` is the target service we are executing the commands against.
 Also, please note that the ``docker exec`` does not work for running management commands.
 
+Management commands that create files in the mounted project, such as
+``startapp``, run as root by default. On Linux, this can leave the new files
+owned by root. The local image includes a ``dev-user`` with UID/GID 1000, so
+you can create them with that user instead::
+
+    docker compose -f docker-compose.local.yml run --rm -u dev-user django python manage.py startapp myapp
+
+If your host user has a different UID/GID, use ``-u <host-uid>:<host-gid>``
+instead so that the generated files have the expected ownership.
+
 (Optionally) Designate your Docker Development Server IP
 --------------------------------------------------------
 
