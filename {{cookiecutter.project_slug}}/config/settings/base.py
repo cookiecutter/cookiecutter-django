@@ -362,6 +362,32 @@ ACCOUNT_FORMS = {"signup": "{{cookiecutter.project_slug}}.users.forms.UserSignup
 SOCIALACCOUNT_ADAPTER = "{{cookiecutter.project_slug}}.users.adapters.SocialAccountAdapter"
 # https://docs.allauth.org/en/latest/socialaccount/configuration.html
 SOCIALACCOUNT_FORMS = {"signup": "{{cookiecutter.project_slug}}.users.forms.UserSocialSignupForm"}
+{%- if cookiecutter.use_anyoauth == 'y' %}
+# AnyOAuth (OpenID Connect via django-allauth's built-in openid_connect provider)
+# https://docs.allauth.org/en/latest/socialaccount/providers/openid_connect.html
+ANYOAUTH_CLIENT_ID = env.str("ANYOAUTH_CLIENT_ID", default="")
+ANYOAUTH_CLIENT_SECRET = env.str("ANYOAUTH_CLIENT_SECRET", default="")
+ANYOAUTH_OIDC_DISCOVERY_URL = env.str(
+    "ANYOAUTH_OIDC_DISCOVERY_URL",
+    default="https://api.anyoauth.com/.well-known/openid-configuration",
+)
+SOCIALACCOUNT_PROVIDERS = {
+    "openid_connect": {
+        "APPS": [
+            {
+                "provider_id": "anyoauth",
+                "name": "AnyOAuth",
+                "client_id": ANYOAUTH_CLIENT_ID,
+                "secret": ANYOAUTH_CLIENT_SECRET,
+                "settings": {
+                    "server_url": ANYOAUTH_OIDC_DISCOVERY_URL,
+                    "oauth_pkce_enabled": True,
+                },
+            },
+        ],
+    },
+}
+{%- endif %}
 {% if cookiecutter.frontend_pipeline == 'Django Compressor' -%}
 # django-compressor
 # ------------------------------------------------------------------------------

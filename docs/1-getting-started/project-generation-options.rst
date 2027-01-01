@@ -135,6 +135,11 @@ use_heroku:
     Indicates whether the project should be configured so as to be deployable
     to Heroku_.
 
+use_anyoauth:
+    Indicates whether the project should be configured with social login via
+    AnyOAuth_ using django-allauth's built-in OpenID Connect provider. Set
+    ``ANYOAUTH_CLIENT_ID`` and ``ANYOAUTH_CLIENT_SECRET`` before enabling it.
+
 ci_tool:
     Select a CI tool for running tests. The choices are:
 
@@ -199,6 +204,8 @@ debug:
 .. _WhiteNoise: https://github.com/evansd/whitenoise
 
 .. _Heroku: https://github.com/heroku/heroku-buildpack-python
+
+.. _AnyOAuth: https://anyoauth.com
 
 .. _Travis CI: https://travis-ci.org/
 

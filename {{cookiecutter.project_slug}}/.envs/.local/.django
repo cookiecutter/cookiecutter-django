@@ -2,6 +2,14 @@
 # ------------------------------------------------------------------------------
 USE_DOCKER=yes
 IPYTHONDIR=/app/.ipython
+{%- if cookiecutter.use_anyoauth == 'y' %}
+
+# AnyOAuth
+# ------------------------------------------------------------------------------
+ANYOAUTH_CLIENT_ID=
+ANYOAUTH_CLIENT_SECRET=
+ANYOAUTH_OIDC_DISCOVERY_URL=https://api.anyoauth.com/.well-known/openid-configuration
+{%- endif %}
 
 {%- if cookiecutter.use_celery == 'y' %}
 # Redis
