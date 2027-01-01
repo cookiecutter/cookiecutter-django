@@ -157,6 +157,22 @@ The system is set up with reasonable defaults, including 404 logging and integra
 
 You must set the DSN url in production.
 {%- endif %}
+{%- if cookiecutter.use_anyoauth == "y" %}
+
+### AnyOAuth login
+
+Social login with AnyOAuth is wired through django-allauth's built-in OpenID Connect
+provider. Set `ANYOAUTH_CLIENT_ID` and `ANYOAUTH_CLIENT_SECRET` in your environment and
+register the callback URL with your AnyOAuth project:
+
+    https://<your-domain>/accounts/oidc/anyoauth/login/callback/
+
+For local development the callback is
+`http://localhost:8000/accounts/oidc/anyoauth/login/callback/`. Set
+`ANYOAUTH_OIDC_DISCOVERY_URL` to override the default discovery URL
+(`https://api.anyoauth.com/.well-known/openid-configuration`). The login page lists
+AnyOAuth, and the flow can be started at `/accounts/oidc/anyoauth/login/`.
+{%- endif %}
 
 ## Deployment
 

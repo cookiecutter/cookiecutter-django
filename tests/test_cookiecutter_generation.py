@@ -129,6 +129,8 @@ SUPPORTED_COMBINATIONS = [
     {"use_whitenoise": "n"},
     {"use_heroku": "y"},
     {"use_heroku": "n"},
+    {"use_anyoauth": "y"},
+    {"use_anyoauth": "n"},
     {"ci_tool": "None"},
     {"ci_tool": "Travis"},
     {"ci_tool": "Gitlab"},
@@ -453,6 +455,34 @@ def test_trim_domain_email(cookies, context):
 
     base_settings = result.project_path / "config" / "settings" / "base.py"
     assert "<me@example.com>" in base_settings.read_text()
+
+
+@pytest.mark.parametrize(("use_anyoauth", "configured"), [("y", True), ("n", False)])
+def test_anyoauth_settings(cookies, context, use_anyoauth, configured):
+    """AnyOAuth OpenID Connect settings and env placeholders follow the use_anyoauth option."""
+    context.update({"use_anyoauth": use_anyoauth})
+    result = cookies.bake(extra_context=context)
+
+    assert result.exit_code == 0
+
+    base_settings = (result.project_path / "config" / "settings" / "base.py").read_text()
+    local_env = (result.project_path / ".envs" / ".local" / ".django").read_text()
+    prod_env = (result.project_path / ".envs" / ".production" / ".django").read_text()
+
+    if configured:
+        assert '"provider_id": "anyoauth"' in base_settings
+        assert '"server_url": ANYOAUTH_OIDC_DISCOVERY_URL' in base_settings
+        assert '"oauth_pkce_enabled": True' in base_settings
+        assert 'ANYOAUTH_CLIENT_ID = env.str("ANYOAUTH_CLIENT_ID", default="")' in base_settings
+        assert "ANYOAUTH_CLIENT_ID=" in local_env
+        assert "ANYOAUTH_CLIENT_SECRET=" in local_env
+        assert "ANYOAUTH_CLIENT_ID=" in prod_env
+        assert "ANYOAUTH_CLIENT_SECRET=" in prod_env
+    else:
+        assert "ANYOAUTH_CLIENT_ID" not in base_settings
+        assert "openid_connect" not in base_settings
+        assert "ANYOAUTH_CLIENT_ID" not in local_env
+        assert "ANYOAUTH_CLIENT_ID" not in prod_env
 
 
 def test_pyproject_toml(cookies, context):

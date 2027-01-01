@@ -83,3 +83,14 @@ DJANGO_ACCOUNT_ALLOW_REGISTRATION (=True)
 
 DJANGO_ADMIN_FORCE_ALLAUTH (=False)
     Force the `admin` sign in process to go through the `django-allauth` workflow.
+
+ANYOAUTH_CLIENT_ID (="")
+    AnyOAuth project client ID. Required when the project is generated with ``use_anyoauth=y``.
+
+ANYOAUTH_CLIENT_SECRET (="")
+    AnyOAuth project client secret. Required when the project is generated with ``use_anyoauth=y``.
+
+ANYOAUTH_OIDC_DISCOVERY_URL (="https://api.anyoauth.com/.well-known/openid-configuration")
+    OpenID Connect discovery document used by django-allauth's ``openid_connect`` provider.
+    Use ``https://api.anyoauth.com/p/<project_id>/.well-known/openid-configuration`` for a
+    project-scoped issuer.
